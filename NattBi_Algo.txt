@@ -1,0 +1,1343 @@
+//=====================Entity==============================
+
+Type StatutCycle="EN_COURS","FERME"
+
+Type TypeUser="ADMIN","MEMBRE"
+
+
+//--- Membre ---
+
+Type Membre=Classe
+  Debut
+     private id:entier
+     private nom,prenom,telephone,adresse,dateAdhesion:chaine
+     private actif:booleen
+
+     public  Membre()
+      Debut
+         this.actif←Vrai
+      Fin
+
+   //Getters et setters id
+    public  fonction getId():entier
+     Debut
+       retourner this.id
+     Fin
+    public  procedure setId(D id:entier)
+     Debut
+        this.id←id
+     Fin
+
+   //Getters et setters nom
+    public  fonction getNom():chaine
+     Debut
+       retourner this.nom
+     Fin
+    public  procedure setNom(D nom:chaine)
+     Debut
+        this.nom←nom
+     Fin
+
+   //Getters et setters prenom
+    public  fonction getPrenom():chaine
+     Debut
+       retourner this.prenom
+     Fin
+    public  procedure setPrenom(D prenom:chaine)
+     Debut
+        this.prenom←prenom
+     Fin
+
+   //Getters et setters telephone
+    public  fonction getTelephone():chaine
+     Debut
+       retourner this.telephone
+     Fin
+    public  procedure setTelephone(D telephone:chaine)
+     Debut
+        this.telephone←telephone
+     Fin
+
+   //Getters et setters adresse
+    public  fonction getAdresse():chaine
+     Debut
+       retourner this.adresse
+     Fin
+    public  procedure setAdresse(D adresse:chaine)
+     Debut
+        this.adresse←adresse
+     Fin
+
+   //Getters et setters dateAdhesion
+    public  fonction getDateAdhesion():chaine
+     Debut
+       retourner this.dateAdhesion
+     Fin
+    public  procedure setDateAdhesion(D dateAdhesion:chaine)
+     Debut
+        this.dateAdhesion←dateAdhesion
+     Fin
+
+   //Getters et setters actif
+    public  fonction isActif():booleen
+     Debut
+       retourner this.actif
+     Fin
+    public  procedure setActif(D actif:booleen)
+     Debut
+        this.actif←actif
+     Fin
+
+ FinClasse
+
+
+//--- Cycle ---
+
+Type Cycle=Classe
+  Debut
+     private id,numero:entier
+     private dateDebut:chaine
+     private montantCible:reel
+     private statut:StatutCycle
+     private beneficiaire:Membre
+
+     public  Cycle()
+      Debut
+         this.statut←EN_COURS
+         this.beneficiaire←null
+      Fin
+
+   //Getters et setters id
+    public  fonction getId():entier
+     Debut
+       retourner this.id
+     Fin
+    public  procedure setId(D id:entier)
+     Debut
+        this.id←id
+     Fin
+
+   //Getters et setters numero
+    public  fonction getNumero():entier
+     Debut
+       retourner this.numero
+     Fin
+    public  procedure setNumero(D numero:entier)
+     Debut
+        this.numero←numero
+     Fin
+
+   //Getters et setters dateDebut
+    public  fonction getDateDebut():chaine
+     Debut
+       retourner this.dateDebut
+     Fin
+    public  procedure setDateDebut(D dateDebut:chaine)
+     Debut
+        this.dateDebut←dateDebut
+     Fin
+
+   //Getters et setters montantCible
+    public  fonction getMontantCible():reel
+     Debut
+       retourner this.montantCible
+     Fin
+    public  procedure setMontantCible(D montantCible:reel)
+     Debut
+        this.montantCible←montantCible
+     Fin
+
+   //Getters et setters statut
+    public  fonction getStatut():StatutCycle
+     Debut
+       retourner this.statut
+     Fin
+    public  procedure setStatut(D statut:StatutCycle)
+     Debut
+        this.statut←statut
+     Fin
+
+   //Getters et setters beneficiaire
+    public  fonction getBeneficiaire():Membre
+     Debut
+       retourner this.beneficiaire
+     Fin
+    public  procedure setBeneficiaire(D beneficiaire:Membre)
+     Debut
+        this.beneficiaire←beneficiaire
+     Fin
+
+ FinClasse
+
+
+//--- Cotisation ---
+
+Type Cotisation=Classe
+  Debut
+     private id:entier
+     private montant:reel
+     private datePaiement:chaine
+     private membre:Membre
+     private cycle:Cycle
+
+     public  Cotisation()
+      Debut
+      Fin
+
+   //Getters et setters id
+    public  fonction getId():entier
+     Debut
+       retourner this.id
+     Fin
+    public  procedure setId(D id:entier)
+     Debut
+        this.id←id
+     Fin
+
+   //Getters et setters montant
+    public  fonction getMontant():reel
+     Debut
+       retourner this.montant
+     Fin
+    public  procedure setMontant(D montant:reel)
+     Debut
+        this.montant←montant
+     Fin
+
+   //Getters et setters datePaiement
+    public  fonction getDatePaiement():chaine
+     Debut
+       retourner this.datePaiement
+     Fin
+    public  procedure setDatePaiement(D datePaiement:chaine)
+     Debut
+        this.datePaiement←datePaiement
+     Fin
+
+   //Getters et setters membre
+    public  fonction getMembre():Membre
+     Debut
+       retourner this.membre
+     Fin
+    public  procedure setMembre(D membre:Membre)
+     Debut
+        this.membre←membre
+     Fin
+
+   //Getters et setters cycle
+    public  fonction getCycle():Cycle
+     Debut
+       retourner this.cycle
+     Fin
+    public  procedure setCycle(D cycle:Cycle)
+     Debut
+        this.cycle←cycle
+     Fin
+
+ FinClasse
+
+
+//--- User ---
+
+Type User=Classe
+  Debut
+     private id:entier
+     private email,motDePasse:chaine
+     private role:TypeUser
+     private membre:Membre
+
+     public  User()
+      Debut
+      Fin
+
+   //Getters et setters id
+    public  fonction getId():entier
+     Debut
+       retourner this.id
+     Fin
+    public  procedure setId(D id:entier)
+     Debut
+        this.id←id
+     Fin
+
+   //Getters et setters email
+    public  fonction getEmail():chaine
+     Debut
+       retourner this.email
+     Fin
+    public  procedure setEmail(D email:chaine)
+     Debut
+        this.email←email
+     Fin
+
+   //Getters et setters motDePasse
+    public  fonction getMotDePasse():chaine
+     Debut
+       retourner this.motDePasse
+     Fin
+    public  procedure setMotDePasse(D motDePasse:chaine)
+     Debut
+        this.motDePasse←motDePasse
+     Fin
+
+   //Getters et setters role
+    public  fonction getRole():TypeUser
+     Debut
+       retourner this.role
+     Fin
+    public  procedure setRole(D role:TypeUser)
+     Debut
+        this.role←role
+     Fin
+
+   //Getters et setters membre
+    public  fonction getMembre():Membre
+     Debut
+       retourner this.membre
+     Fin
+    public  procedure setMembre(D membre:Membre)
+     Debut
+        this.membre←membre
+     Fin
+
+    public  fonction checkPassword(D motDePasseSaisi:chaine):booleen
+     Debut
+        retourner this.motDePasse=motDePasseSaisi
+     Fin
+
+ FinClasse
+
+
+//=====================Service==============================
+
+const N=100
+type TabMembre=tableau [1..N] Membre
+type TabCycle=tableau [1..N] Cycle
+type TabCotisation=tableau [1..N] Cotisation
+type TabUser=tableau [1..N] User
+
+
+//--- MembreService ---
+
+Type MembreService=Classe
+  Debut
+     private membres:TabMembre
+     private nbreMembre:entier
+
+     public  MembreService()
+      Debut
+         this.nbreMembre←0
+      Fin
+
+    public  fonction ajouterMembre(D nom,prenom,telephone,adresse,dateAdhesion:chaine):Membre
+     var membre:Membre
+     Debut
+        si(nom="") alors
+           Exception("Le nom du membre est obligatoire.")
+        Fsi
+        si(telephone="") alors
+           Exception("Le téléphone du membre est obligatoire.")
+        Fsi
+        si(this.nbreMembre>=N) alors
+           Exception("Le tableau de membres est plein.")
+        Fsi
+        membre←new Membre()
+        this.nbreMembre←this.nbreMembre+1
+        membre.setId(this.nbreMembre)
+        membre.setNom(nom)
+        membre.setPrenom(prenom)
+        membre.setTelephone(telephone)
+        membre.setAdresse(adresse)
+        membre.setDateAdhesion(dateAdhesion)
+        this.membres[this.nbreMembre]←membre
+        retourner membre
+     Fin
+
+    public  fonction updateMembre(D id:entier,D nom,prenom,telephone,adresse:chaine):booleen
+     var membre:Membre
+     Debut
+        membre←this.getMembreById(id)
+        si(membre=null) alors
+           Exception("Aucun membre trouvé avec l'ID donné.")
+        Fsi
+        si(nom="") alors
+           Exception("Le nom du membre est obligatoire.")
+        Fsi
+        si(telephone="") alors
+           Exception("Le téléphone du membre est obligatoire.")
+        Fsi
+        membre.setNom(nom)
+        membre.setPrenom(prenom)
+        membre.setTelephone(telephone)
+        membre.setAdresse(adresse)
+        retourner Vrai
+     Fin
+
+    public  fonction desactiverMembre(D id:entier):booleen
+     var membre:Membre
+     Debut
+        membre←this.getMembreById(id)
+        si(membre=null) alors
+           Exception("Aucun membre trouvé avec l'ID donné.")
+        Fsi
+        si(membre.isActif()=Faux) alors
+           Exception("Ce membre est déjà inactif.")
+        Fsi
+        membre.setActif(Faux)
+        retourner Vrai
+     Fin
+
+    public  fonction getMembreById(D id:entier):Membre
+     var i:entier
+     Debut
+        pour(i←1;i<=this.nbreMembre;i←i+1) faire
+           si(this.membres[i].getId()=id) alors
+              retourner this.membres[i]
+           Fsi
+        Fpour
+        retourner null
+     Fin
+
+    public  fonction getAllMembres(D/R tab:TabMembre):entier
+     var i:entier
+     Debut
+        pour(i←1;i<=this.nbreMembre;i←i+1) faire
+           tab[i]←this.membres[i]
+        Fpour
+        retourner this.nbreMembre
+     Fin
+
+    public  fonction getMembresActifs(D/R actifs:TabMembre):entier
+     var i,k:entier
+     Debut
+        k←0
+        pour(i←1;i<=this.nbreMembre;i←i+1) faire
+           si(this.membres[i].isActif()=Vrai) alors
+              k←k+1
+              actifs[k]←this.membres[i]
+           Fsi
+        Fpour
+        retourner k
+     Fin
+
+ FinClasse
+
+
+//--- CycleService ---
+
+Type CycleService=Classe
+  Debut
+     private cycles:TabCycle
+     private nbreCycle:entier
+     private membreService:MembreService
+
+     public  CycleService(D membreService:MembreService)
+      Debut
+         this.nbreCycle←0
+         this.membreService←membreService
+      Fin
+
+    public  fonction addCycle(D numero:entier,D dateDebut:chaine,D montantCible:reel):Cycle
+     var cycle:Cycle
+     Debut
+        si(montantCible<=0) alors
+           Exception("Le montant cible doit être strictement positif.")
+        Fsi
+        si(this.getCycleActif()!=null) alors
+           Exception("Un cycle est déjà en cours, veuillez le fermer avant d'en créer un nouveau.")
+        Fsi
+        si(this.nbreCycle>=N) alors
+           Exception("Le tableau de cycles est plein.")
+        Fsi
+        cycle←new Cycle()
+        this.nbreCycle←this.nbreCycle+1
+        cycle.setId(this.nbreCycle)
+        cycle.setNumero(numero)
+        cycle.setDateDebut(dateDebut)
+        cycle.setMontantCible(montantCible)
+        this.cycles[this.nbreCycle]←cycle
+        retourner cycle
+     Fin
+
+    public  fonction updateCycle(D id:entier,D dateDebut:chaine,D montantCible:reel):booleen
+     var cycle:Cycle
+     Debut
+        cycle←this.getMembreById(id)
+        si(cycle=null) alors
+           Exception("Aucun cycle trouvé avec l'ID donné.")
+        Fsi
+        si(cycle.getStatut()=FERME) alors
+           Exception("Impossible de modifier un cycle déjà fermé.")
+        Fsi
+        si(montantCible<=0) alors
+           Exception("Le montant cible doit être strictement positif.")
+        Fsi
+        cycle.setDateDebut(dateDebut)
+        cycle.setMontantCible(montantCible)
+        retourner Vrai
+     Fin
+
+    public  fonction getMembreById(D id:entier):Cycle
+     var i:entier
+     Debut
+        pour(i←1;i<=this.nbreCycle;i←i+1) faire
+           si(this.cycles[i].getId()=id) alors
+              retourner this.cycles[i]
+           Fsi
+        Fpour
+        retourner null
+     Fin
+
+    public  fonction getCycleActif():Cycle
+     var i:entier
+     Debut
+        pour(i←1;i<=this.nbreCycle;i←i+1) faire
+           si(this.cycles[i].getStatut()=EN_COURS) alors
+              retourner this.cycles[i]
+           Fsi
+        Fpour
+        retourner null
+     Fin
+
+    public  fonction getAllCycles(D/R tab:TabCycle):entier
+     var i:entier
+     Debut
+        pour(i←1;i<=this.nbreCycle;i←i+1) faire
+           tab[i]←this.cycles[i]
+        Fpour
+        retourner this.nbreCycle
+     Fin
+
+    public  fonction getCyclesTermines(D/R termines:TabCycle):entier
+     var i,k:entier
+     Debut
+        k←0
+        pour(i←1;i<=this.nbreCycle;i←i+1) faire
+           si(this.cycles[i].getStatut()=FERME) alors
+              k←k+1
+              termines[k]←this.cycles[i]
+           Fsi
+        Fpour
+        retourner k
+     Fin
+
+    public  fonction fermerCycle(D id:entier,D beneficiaire:Membre):booleen
+     var cycle:Cycle
+     Debut
+        cycle←this.getMembreById(id)
+        si(cycle=null) alors
+           Exception("Aucun cycle trouvé avec l'ID donné.")
+        Fsi
+        si(cycle.getStatut()=FERME) alors
+           Exception("Ce cycle est déjà fermé.")
+        Fsi
+        si(beneficiaire=null) alors
+           Exception("Un bénéficiaire doit être désigné pour fermer le cycle.")
+        Fsi
+        cycle.setBeneficiaire(beneficiaire)
+        cycle.setStatut(FERME)
+        retourner Vrai
+     Fin
+
+    private  fonction getDernierCycleBeneficiaire(D membre:Membre):entier
+     var j,dernier:entier
+     Debut
+        dernier←0
+        pour(j←1;j<=this.nbreCycle;j←j+1) faire
+           si(this.cycles[j].getStatut()=FERME ET this.cycles[j].getBeneficiaire()!=null ET this.cycles[j].getBeneficiaire().getId()=membre.getId()) alors
+              si(this.cycles[j].getNumero()>dernier) alors
+                 dernier←this.cycles[j].getNumero()
+              Fsi
+           Fsi
+        Fpour
+        retourner dernier
+     Fin
+
+    public  fonction getProchainBeneficiairePrevu():Membre
+     var actifs:TabMembre
+         nbActifs,i:entier
+         dernierNumero,numeroMin:entier
+         candidat:Membre
+     Debut
+        nbActifs←this.membreService.getMembresActifs(actifs)
+        si(nbActifs=0) alors
+           retourner null
+        Fsi
+        candidat←null
+        numeroMin← -1
+        pour(i←1;i<=nbActifs;i←i+1) faire
+           dernierNumero←this.getDernierCycleBeneficiaire(actifs[i])
+           si(dernierNumero=0) alors
+              retourner actifs[i]
+           Fsi
+           si(numeroMin=-1 OU dernierNumero<numeroMin) alors
+              numeroMin←dernierNumero
+              candidat←actifs[i]
+           Fsi
+        Fpour
+        retourner candidat
+     Fin
+
+ FinClasse
+
+
+//--- CotisationService ---
+
+Type CotisationService=Classe
+  Debut
+     private cotisations:TabCotisation
+     private nbreCotisation:entier
+     private membreService:MembreService
+     private cycleService:CycleService
+
+     public  CotisationService(D membreService:MembreService,D cycleService:CycleService)
+      Debut
+         this.nbreCotisation←0
+         this.membreService←membreService
+         this.cycleService←cycleService
+      Fin
+
+    public  fonction addCotisation(D membre:Membre,D montant:reel,D datePaiement:chaine):Cotisation
+     var cycleActif:Cycle
+         cotisation:Cotisation
+     Debut
+        si(membre=null) alors
+           Exception("Le membre est introuvable.")
+        Fsi
+        si(montant<=0) alors
+           Exception("Le montant de la cotisation doit être strictement positif.")
+        Fsi
+        cycleActif←this.cycleService.getCycleActif()
+        si(cycleActif=null) alors
+           Exception("Aucun cycle n'est actuellement en cours.")
+        Fsi
+        si(this.aDejaCotise(membre,cycleActif)=Vrai) alors
+           Exception("Ce membre a déjà cotisé pour le cycle en cours.")
+        Fsi
+        si(this.nbreCotisation>=N) alors
+           Exception("Le tableau de cotisations est plein.")
+        Fsi
+        cotisation←new Cotisation()
+        this.nbreCotisation←this.nbreCotisation+1
+        cotisation.setId(this.nbreCotisation)
+        cotisation.setMontant(montant)
+        cotisation.setDatePaiement(datePaiement)
+        cotisation.setMembre(membre)
+        cotisation.setCycle(cycleActif)
+        this.cotisations[this.nbreCotisation]←cotisation
+        retourner cotisation
+     Fin
+
+    private  fonction aDejaCotise(D membre:Membre,D cycle:Cycle):booleen
+     var i:entier
+     Debut
+        pour(i←1;i<=this.nbreCotisation;i←i+1) faire
+           si(this.cotisations[i].getMembre().getId()=membre.getId() ET this.cotisations[i].getCycle().getId()=cycle.getId()) alors
+              retourner Vrai
+           Fsi
+        Fpour
+        retourner Faux
+     Fin
+
+    public  fonction aPayeCycle(D membre:Membre,D cycle:Cycle):booleen
+     Debut
+        retourner this.aDejaCotise(membre,cycle)
+     Fin
+
+    public  fonction getAllCotisations(D/R tab:TabCotisation):entier
+     var i:entier
+     Debut
+        pour(i←1;i<=this.nbreCotisation;i←i+1) faire
+           tab[i]←this.cotisations[i]
+        Fpour
+        retourner this.nbreCotisation
+     Fin
+
+    public  fonction getCotisationsParCycle(D cycle:Cycle,D/R resultat:TabCotisation):entier
+     var i,k:entier
+     Debut
+        k←0
+        pour(i←1;i<=this.nbreCotisation;i←i+1) faire
+           si(this.cotisations[i].getCycle().getId()=cycle.getId()) alors
+              k←k+1
+              resultat[k]←this.cotisations[i]
+           Fsi
+        Fpour
+        retourner k
+     Fin
+
+    public  fonction getCotisationsParMembre(D membre:Membre,D/R resultat:TabCotisation):entier
+     var i,k:entier
+     Debut
+        k←0
+        pour(i←1;i<=this.nbreCotisation;i←i+1) faire
+           si(this.cotisations[i].getMembre().getId()=membre.getId()) alors
+              k←k+1
+              resultat[k]←this.cotisations[i]
+           Fsi
+        Fpour
+        retourner k
+     Fin
+
+    public  fonction getMembresQuiOntPaye(D cycle:Cycle,D/R resultat:TabMembre):entier
+     var cotCycle:TabCotisation
+         nbCot,i:entier
+     Debut
+        nbCot←this.getCotisationsParCycle(cycle,cotCycle)
+        pour(i←1;i<=nbCot;i←i+1) faire
+           resultat[i]←cotCycle[i].getMembre()
+        Fpour
+        retourner nbCot
+     Fin
+
+    public  fonction getMembresQuiDoiventPayer(D cycle:Cycle,D/R resultat:TabMembre):entier
+     var actifs,ontPaye:TabMembre
+         nbActifs,nbOntPaye,i,j,k:entier
+         aPaye:booleen
+     Debut
+        nbActifs←this.membreService.getMembresActifs(actifs)
+        nbOntPaye←this.getMembresQuiOntPaye(cycle,ontPaye)
+        k←0
+        pour(i←1;i<=nbActifs;i←i+1) faire
+           aPaye←Faux
+           pour(j←1;j<=nbOntPaye;j←j+1) faire
+              si(ontPaye[j].getId()=actifs[i].getId()) alors
+                 aPaye←Vrai
+              Fsi
+           Fpour
+           si(aPaye=Faux) alors
+              k←k+1
+              resultat[k]←actifs[i]
+           Fsi
+        Fpour
+        retourner k
+     Fin
+
+    public  fonction calculerTotalCycle(D cycle:Cycle):reel
+     var cotCycle:TabCotisation
+         nbCot,i:entier
+         total:reel
+     Debut
+        total←0
+        nbCot←this.getCotisationsParCycle(cycle,cotCycle)
+        pour(i←1;i<=nbCot;i←i+1) faire
+           total←total+cotCycle[i].getMontant()
+        Fpour
+        retourner total
+     Fin
+
+ FinClasse
+
+
+//--- UserService ---
+
+Type UserService=Classe
+  Debut
+     private users:TabUser
+     private nbreUser:entier
+
+     public  UserService()
+      var admin:User
+      Debut
+         this.nbreUser←0
+         admin←new User()
+         this.nbreUser←this.nbreUser+1
+         admin.setId(this.nbreUser)
+         admin.setEmail("admin@nattbi.com")
+         admin.setMotDePasse("admin123")
+         admin.setRole(ADMIN)
+         admin.setMembre(null)
+         this.users[this.nbreUser]←admin
+      Fin
+
+    public  fonction addUser(D membre:Membre):User
+     var user:User
+     Debut
+        si(this.nbreUser>=N) alors
+           Exception("Le tableau d'utilisateurs est plein.")
+        Fsi
+        user←new User()
+        this.nbreUser←this.nbreUser+1
+        user.setId(this.nbreUser)
+        user.setEmail(membre.getTelephone())
+        user.setMotDePasse("1234")
+        user.setRole(MEMBRE)
+        user.setMembre(membre)
+        this.users[this.nbreUser]←user
+        retourner user
+     Fin
+
+    public  fonction authentification(D email,motDePasse:chaine):User
+     var i:entier
+     Debut
+        pour(i←1;i<=this.nbreUser;i←i+1) faire
+           si(this.users[i].getEmail()=email ET this.users[i].checkPassword(motDePasse)=Vrai) alors
+              retourner this.users[i]
+           Fsi
+        Fpour
+        Exception("Email ou mot de passe incorrect.")
+        retourner null
+     Fin
+
+ FinClasse
+
+
+//=====================View==============================
+
+//--- AuthView ---
+
+Type AuthView=Classe
+  Debut
+     private userService:UserService
+
+     public  AuthView(D userService:UserService)
+      Debut
+         this.userService←userService
+      Fin
+
+    public  fonction login():User
+     var email,motDePasse:chaine
+         user:User
+     Debut
+        Ecrire("--- Connexion ---")
+        Ecrire("Email : ")
+        Lire(email)
+        Ecrire("Mot de passe : ")
+        Lire(motDePasse)
+        user←this.userService.authentification(email,motDePasse)
+        retourner user
+     Fin
+
+ FinClasse
+
+
+//--- AdminView ---
+
+Type AdminView=Classe
+  Debut
+     private membreService:MembreService
+     private cycleService:CycleService
+     private cotisationService:CotisationService
+     private userService:UserService
+
+     public  AdminView(D membreService:MembreService,D cycleService:CycleService,D cotisationService:CotisationService,D userService:UserService)
+      Debut
+         this.membreService←membreService
+         this.cycleService←cycleService
+         this.cotisationService←cotisationService
+         this.userService←userService
+      Fin
+
+    public  procedure menu()
+     var choix:entier
+     Debut
+        faire
+           Ecrire("===== Espace Admin =====")
+           Ecrire("1. Ajouter un membre")
+           Ecrire("2. Consulter la liste des membres")
+           Ecrire("3. Modifier un membre")
+           Ecrire("4. Supprimer (désactiver) un membre")
+           Ecrire("5. Créer un nouveau cycle")
+           Ecrire("6. Consulter les cycles (actifs/fermés)")
+           Ecrire("7. Modifier le cycle actif")
+           Ecrire("8. Clôturer le cycle actif")
+           Ecrire("9. Enregistrer une cotisation")
+           Ecrire("10. Consulter l'historique des cotisations")
+           Ecrire("11. Voir qui a payé / qui doit payer")
+           Ecrire("12. Tableau de bord")
+           Ecrire("13. Historique des cycles terminés")
+           Ecrire("14. Se déconnecter")
+           Ecrire("Votre choix : ")
+           Lire(choix)
+           Cas Vaut(choix)
+              1: 
+                  this.creerMembre()
+              2: 
+                  this.afficherMembres()
+              3: 
+                  this.updateMembre()
+              4: 
+                  this.supprimerMembre()
+              5: 
+                  this.addCycle()
+              6: 
+                  this.afficherCycles()
+              7: 
+                  this.updateCycleActif()
+              8: 
+                  this.cloturerCycleActif()
+              9: 
+                  this.addCotisation()
+              10: 
+                  this.afficherHistoriqueCotisations()
+              11: 
+                  this.afficherEtatPaiementCycleActif()
+              12: 
+                  this.afficherTableauDeBord()
+              13: 
+                  this.afficherHistoriqueCyclesTermines()
+              14: 
+                  Ecrire("Déconnexion...")
+              Defaut: 
+                  Ecrire("Choix invalide.")
+            FinCas
+        tantque(choix!=14)
+     Fin
+
+    // ----- Membres -----
+
+    private  procedure creerMembre()
+     var nom,prenom,telephone,adresse,dateAdhesion:chaine
+     var membre:Membre
+     var compte:User
+     Debut
+        faire
+           Ecrire("Nom : ")
+           Lire(nom)
+        tantque(nom="")
+        Ecrire("Prénom : ")
+        Lire(prenom)
+        faire
+           Ecrire("Téléphone : ")
+           Lire(telephone)
+        tantque(telephone="")
+        Ecrire("Adresse : ")
+        Lire(adresse)
+        Ecrire("Date d'adhésion (JJ/MM/AAAA) : ")
+        Lire(dateAdhesion)
+        membre←this.membreService.ajouterMembre(nom,prenom,telephone,adresse,dateAdhesion)
+        Ecrire("Membre ajouté avec succès : ")
+        this.afficherUnMembre(membre)
+        compte←this.userService.addUser(membre)
+     Fin
+
+    private  procedure afficherMembres()
+     var tab:TabMembre
+     var nbre,i:entier
+     Debut
+        nbre←this.membreService.getAllMembres(tab)
+        si(nbre=0) alors
+           Ecrire("Aucun membre enregistré pour le moment.")
+        sinon
+           pour(i←1;i<=nbre;i←i+1) faire
+              this.afficherUnMembre(tab[i])
+           Fpour
+        Fsi
+     Fin
+
+    private  procedure afficherUnMembre(D membre:Membre)
+     Debut
+        Ecrire("ID=",membre.getId()," Nom=",membre.getNom()," ",membre.getPrenom(),
+               " Téléphone=",membre.getTelephone()," Adresse=",membre.getAdresse(),
+               " Adhésion=",membre.getDateAdhesion()," Actif=",membre.isActif())
+     Fin
+
+    private  procedure updateMembre()
+     var id:entier
+     var nom,prenom,telephone,adresse:chaine
+     Debut
+        Ecrire("ID du membre à modifier : ")
+        Lire(id)
+        Ecrire("Nouveau nom : ")
+        Lire(nom)
+        Ecrire("Nouveau prénom : ")
+        Lire(prenom)
+        Ecrire("Nouveau téléphone : ")
+        Lire(telephone)
+        Ecrire("Nouvelle adresse : ")
+        Lire(adresse)
+        this.membreService.updateMembre(id,nom,prenom,telephone,adresse)
+        Ecrire("Membre modifié avec succès.")
+     Fin
+
+    private  procedure supprimerMembre()
+     var id:entier
+     Debut
+        Ecrire("ID du membre à supprimer : ")
+        Lire(id)
+        this.membreService.desactiverMembre(id)
+        Ecrire("Membre désactivé avec succès.")
+     Fin
+
+    // ----- Cycles -----
+
+    private  procedure addCycle()
+     var numero:entier
+     var dateDebut:chaine
+     var montantCible:reel
+     var cycle:Cycle
+     Debut
+        Ecrire("Numéro du cycle : ")
+        Lire(numero)
+        Ecrire("Date de début (JJ/MM/AAAA) : ")
+        Lire(dateDebut)
+        Ecrire("Montant cible par membre : ")
+        Lire(montantCible)
+        cycle←this.cycleService.addCycle(numero,dateDebut,montantCible)
+        Ecrire("Cycle créé avec succès : ")
+        this.afficherUnCycle(cycle)
+     Fin
+
+    private  procedure afficherCycles()
+     var tab:TabCycle
+     var nbre,i:entier
+     Debut
+        nbre←this.cycleService.getAllCycles(tab)
+        si(nbre=0) alors
+           Ecrire("Aucun cycle enregistré pour le moment.")
+        sinon
+           pour(i←1;i<=nbre;i←i+1) faire
+              this.afficherUnCycle(tab[i])
+           Fpour
+        Fsi
+     Fin
+
+    private  procedure afficherUnCycle(D cycle:Cycle)
+     var nomBenef:chaine
+     Debut
+        si(cycle.getBeneficiaire()=null) alors
+           nomBenef←"Non désigné"
+        sinon
+           nomBenef←cycle.getBeneficiaire().getNom()
+        Fsi
+        Ecrire("ID=",cycle.getId()," Cycle n°",cycle.getNumero()," Début=",cycle.getDateDebut(),
+               " Montant cible=",cycle.getMontantCible()," Statut=",cycle.getStatut()," Bénéficiaire=",nomBenef)
+     Fin
+
+    private  procedure updateCycleActif()
+     var cycleActif:Cycle
+     var dateDebut:chaine
+     var montantCible:reel
+     Debut
+        cycleActif←this.cycleService.getCycleActif()
+        si(cycleActif=null) alors
+           Ecrire("Aucun cycle n'est actuellement en cours.")
+        sinon
+           Ecrire("Nouvelle date de début : ")
+           Lire(dateDebut)
+           Ecrire("Nouveau montant cible : ")
+           Lire(montantCible)
+           this.cycleService.updateCycle(cycleActif.getId(),dateDebut,montantCible)
+           Ecrire("Cycle modifié avec succès.")
+        Fsi
+     Fin
+
+    private  procedure cloturerCycleActif()
+     var cycleActif:Cycle
+     var prevu,beneficiaire:Membre
+     var idBeneficiaire:entier
+     Debut
+        cycleActif←this.cycleService.getCycleActif()
+        si(cycleActif=null) alors
+           Ecrire("Aucun cycle n'est actuellement en cours.")
+        sinon
+           prevu←this.cycleService.getProchainBeneficiairePrevu()
+           si(prevu!=null) alors
+              Ecrire("Bénéficiaire prévu par le tournus : ",prevu.getNom())
+              Ecrire("id:",prevu.getId())
+           Fsi
+           Ecrire("ID du membre bénéficiaire à désigner : ")
+           Lire(idBeneficiaire)
+           beneficiaire←this.membreService.getMembreById(idBeneficiaire)
+           si(beneficiaire=null) alors
+              Ecrire("Aucun membre trouvé avec cet ID.")
+           sinon
+              this.cycleService.fermerCycle(cycleActif.getId(),beneficiaire)
+              Ecrire("Cycle clôturé avec succès. Bénéficiaire : ",beneficiaire.getNom())
+           Fsi
+        Fsi
+     Fin
+
+    // ----- Cotisations -----
+
+    private  procedure addCotisation()
+     var idMembre:entier
+     var membre:Membre
+     var montant:reel
+     var datePaiement:chaine
+     var cotisation:Cotisation
+     Debut
+        Ecrire("ID du membre : ")
+        Lire(idMembre)
+        membre←this.membreService.getMembreById(idMembre)
+        si(membre=null) alors
+           Ecrire("Aucun membre trouvé avec cet ID.")
+        sinon
+           Ecrire("Montant versé : ")
+           Lire(montant)
+           Ecrire("Date de paiement (JJ/MM/AAAA) : ")
+           Lire(datePaiement)
+           cotisation←this.cotisationService.addCotisation(membre,montant,datePaiement)
+           Ecrire("Cotisation enregistrée avec succès.")
+           this.afficherUneCotisation(cotisation)
+        Fsi
+     Fin
+
+    private  procedure afficherUneCotisation(D cotisation:Cotisation)
+     Debut
+        Ecrire("ID=",cotisation.getId()," Membre=",cotisation.getMembre().getNom(),
+               " Cycle n°",cotisation.getCycle().getNumero()," Montant=",cotisation.getMontant(),
+               " Date=",cotisation.getDatePaiement())
+     Fin
+
+    private  procedure afficherHistoriqueCotisations()
+     var tab:TabCotisation
+     var nbre,i:entier
+     Debut
+        nbre←this.cotisationService.getAllCotisations(tab)
+        si(nbre=0) alors
+           Ecrire("Aucune cotisation enregistrée pour le moment.")
+        sinon
+           pour(i←1;i<=nbre;i←i+1) faire
+              this.afficherUneCotisation(tab[i])
+           Fpour
+        Fsi
+     Fin
+
+    private  procedure afficherEtatPaiementCycleActif()
+     var cycleActif:Cycle
+     var ontPaye,doiventPayer:TabMembre
+     var nbOnt,nbDoivent,i:entier
+     Debut
+        cycleActif←this.cycleService.getCycleActif()
+        si(cycleActif=null) alors
+           Ecrire("Aucun cycle n'est actuellement en cours.")
+        sinon
+           Ecrire("=== État des paiements - Cycle n°",cycleActif.getNumero()," ===")
+           nbOnt←this.cotisationService.getMembresQuiOntPaye(cycleActif,ontPaye)
+           Ecrire("--- Ont payé (",nbOnt,") ---")
+           pour(i←1;i<=nbOnt;i←i+1) faire
+              Ecrire(ontPaye[i].getNom()," ",ontPaye[i].getPrenom())
+           Fpour
+           nbDoivent←this.cotisationService.getMembresQuiDoiventPayer(cycleActif,doiventPayer)
+           Ecrire("--- Doivent encore payer (",nbDoivent,") ---")
+           pour(i←1;i<=nbDoivent;i←i+1) faire
+              Ecrire(doiventPayer[i].getNom()," ",doiventPayer[i].getPrenom())
+           Fpour
+        Fsi
+     Fin
+
+    // ----- Rapports -----
+
+    private  procedure afficherTableauDeBord()
+     var cycleActif:Cycle
+     var tousMembres,actifs,ontPaye:TabMembre
+     var cyclesTermines:TabCycle
+     var nbTous,nbActifs,nbOntPaye,nbTermines:entier
+     var total,objectif:reel
+     var prevu:Membre
+     Debut
+        Ecrire("===== Tableau de bord =====")
+        nbTous←this.membreService.getAllMembres(tousMembres)
+        nbActifs←this.membreService.getMembresActifs(actifs)
+        nbTermines←this.cycleService.getCyclesTermines(cyclesTermines)
+        Ecrire("Nombre total de membres : ",nbTous)
+        Ecrire("Membres actifs : ",nbActifs)
+        Ecrire("Cycles clôturés : ",nbTermines)
+        cycleActif←this.cycleService.getCycleActif()
+        si(cycleActif=null) alors
+           Ecrire("Aucun cycle en cours actuellement.")
+        sinon
+           nbOntPaye←this.cotisationService.getMembresQuiOntPaye(cycleActif,ontPaye)
+           total←this.cotisationService.calculerTotalCycle(cycleActif)
+           objectif←cycleActif.getMontantCible()*nbActifs
+           Ecrire("--- Cycle en cours : n°",cycleActif.getNumero()," ---")
+           Ecrire("Membres ayant payé : ",nbOntPaye,"/",nbActifs)
+           Ecrire("Total collecté : ",total," / objectif ",objectif)
+           prevu←this.cycleService.getProchainBeneficiairePrevu()
+           si(prevu!=null) alors
+              Ecrire("Bénéficiaire prévu : ",prevu.getNom())
+           Fsi
+        Fsi
+     Fin
+
+    private  procedure afficherHistoriqueCyclesTermines()
+     var termines:TabCycle
+     var nbre,i:entier
+     var total:reel
+     Debut
+        nbre←this.cycleService.getCyclesTermines(termines)
+        si(nbre=0) alors
+           Ecrire("Aucun cycle terminé pour le moment.")
+        sinon
+           pour(i←1;i<=nbre;i←i+1) faire
+              this.afficherUnCycle(termines[i])
+              total←this.cotisationService.calculerTotalCycle(termines[i])
+              Ecrire("Total collecté pour ce cycle : ",total)
+           Fpour
+        Fsi
+     Fin
+
+ FinClasse
+
+
+//--- MembreView ---
+
+Type MembreView=Classe
+  Debut
+     private cycleService:CycleService
+     private cotisationService:CotisationService
+
+     public  MembreView(D cycleService:CycleService,D cotisationService:CotisationService)
+      Debut
+         this.cycleService←cycleService
+         this.cotisationService←cotisationService
+      Fin
+
+    public  procedure menu(D membre:Membre)
+     var choix:entier
+     Debut
+        faire
+           Ecrire("===== Espace Membre : ",membre.getNom()," ",membre.getPrenom()," =====")
+           Ecrire("1. Consulter mon profil")
+           Ecrire("2. Voir l'état de mes cotisations")
+           Ecrire("3. Consulter le calendrier des cycles")
+           Ecrire("4. Voir si c'est mon tour")
+           Ecrire("5. Se déconnecter")
+           Ecrire("Votre choix : ")
+           Lire(choix)
+           Cas Vaut(choix)
+              1: 
+                  this.consulterProfil(membre)
+              2: 
+                  this.voirEtatCotisations(membre)
+              3: 
+                  this.consulterCalendrierCycles()
+              4: 
+                  this.voirSiCestMonTour(membre)
+              5: 
+                  Ecrire("Déconnexion...")
+              Defaut: 
+                  Ecrire("Choix invalide.")
+            FinCas
+        tantque(choix!=5)
+     Fin
+
+    private  procedure consulterProfil(D membre:Membre)
+     Debut
+        Ecrire("=== Mon profil ===")
+        Ecrire("Nom=",membre.getNom()," Prénom=",membre.getPrenom(),
+               " Téléphone=",membre.getTelephone()," Adresse=",membre.getAdresse(),
+               " Adhésion=",membre.getDateAdhesion())
+     Fin
+
+    private  procedure voirEtatCotisations(D membre:Membre)
+     var cycleActif:Cycle
+     var historique:TabCotisation
+     var nbre,i:entier
+     var aPaye:booleen
+     Debut
+        cycleActif←this.cycleService.getCycleActif()
+        si(cycleActif!=null) alors
+           aPaye←this.cotisationService.aPayeCycle(membre,cycleActif)
+           si(aPaye=Vrai) alors
+              Ecrire("Cycle en cours n°",cycleActif.getNumero(),": Payé")
+           sinon
+              Ecrire("Cycle en cours n°",cycleActif.getNumero(),": En attente de paiement")
+           Fsi
+        sinon
+           Ecrire("Aucun cycle en cours actuellement.")
+        Fsi
+        nbre←this.cotisationService.getCotisationsParMembre(membre,historique)
+        Ecrire("--- Historique (",nbre," cotisation(s)) ---")
+        pour(i←1;i<=nbre;i←i+1) faire
+           Ecrire("Cycle n°",historique[i].getCycle().getNumero()," Montant=",historique[i].getMontant(),
+                  " Date=",historique[i].getDatePaiement())
+        Fpour
+     Fin
+
+    private  procedure consulterCalendrierCycles()
+     var tab:TabCycle
+     var nbre,i:entier
+     Debut
+        nbre←this.cycleService.getAllCycles(tab)
+        si(nbre=0) alors
+           Ecrire("Aucun cycle n'a encore été créé.")
+        sinon
+           pour(i←1;i<=nbre;i←i+1) faire
+              Ecrire("Cycle n°",tab[i].getNumero()," Début=",tab[i].getDateDebut(),
+                     " Statut=",tab[i].getStatut())
+           Fpour
+        Fsi
+     Fin
+
+    private  procedure voirSiCestMonTour(D membre:Membre)
+     var cycleActif:Cycle
+     var prevu:Membre
+     Debut
+        cycleActif←this.cycleService.getCycleActif()
+        si(cycleActif=null) alors
+           Ecrire("Aucun cycle n'est actuellement en cours.")
+        sinon
+           prevu←this.cycleService.getProchainBeneficiairePrevu()
+           si(prevu!=null ET prevu.getId()=membre.getId()) alors
+              Ecrire("Oui, c'est votre tour prévu pour le cycle n°",cycleActif.getNumero())
+           sinon
+              si(prevu!=null) alors
+                 Ecrire("Non, ce n'est pas votre tour. Prochain bénéficiaire prévu : ",prevu.getNom())
+              sinon
+                 Ecrire("Aucun membre actif dans la tontine actuellement.")
+              Fsi
+           Fsi
+        Fsi
+     Fin
+
+ FinClasse
+
+
+//=====================Principal==============================
+
+Type Principal=Classe
+  Debut
+     public  Principal()
+      Debut
+      Fin
+
+    public  procedure main()
+     var membreService:MembreService
+     var cycleService:CycleService
+     var cotisationService:CotisationService
+     var userService:UserService
+     var authView:AuthView
+     var adminView:AdminView
+     var membreView:MembreView
+     var user:User
+     var choix:chaine
+
+     Debut
+        membreService←new MembreService()
+        cycleService←new CycleService(membreService)
+        cotisationService←new CotisationService(membreService,cycleService)
+        userService←new UserService()
+        authView←new AuthView(userService)
+        adminView←new AdminView(membreService,cycleService,cotisationService,userService)
+        membreView←new MembreView(cycleService,cotisationService)
+
+        Ecrire("===== Bienvenue sur NattBi =====")
+        Ecrire("(Admin par défaut -> email: admin@nattbi.com | mot de passe: admin123)")
+
+        Faire
+           Ecrire("1. Se connecter")
+           Ecrire("2. Quitter")
+           Ecrire("Choix : ")
+           Lire(choix)
+           si(choix="1") alors
+              user←authView.login()
+              si(user!=null) alors
+                 si(user.getRole()=ADMIN) alors
+                    adminView.menu()
+                 sinon
+                    membreView.menu(user.getMembre())
+                 Fsi
+              Fsi
+           sinon
+              si(choix="2") alors
+                 Ecrire("Au revoir !")
+              sinon
+                 Ecrire("Choix invalide.")
+              Fsi
+           Fsi
+        Tantque(choix!=2)
+     Fin
+
+ FinClasse
